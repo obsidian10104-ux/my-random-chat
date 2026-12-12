@@ -83,23 +83,39 @@ function cleanTagList(raw) {
       .filter((item) => typeof item === 'string')
       .map((item) => item.trim())
       .filter(Boolean)
-      .slice(0, 20)
+      .slice(0, 30)
   )];
 }
 
-function normalizeCharacterHashes(payload) {
-  if (!payload || typeof payload !== 'object') {
-    return { deku: [], bakugo: [] };
-  }
+function emptySelection() {
   return {
-    deku: cleanTagList(payload.deku),
-    bakugo: cleanTagList(payload.bakugo)
+    deku: { viewpoint: [], au: [] },
+    bakugo: { viewpoint: [], au: [] }
+  };
+}
+
+function normalizeSelection(payload) {
+  if (!payload || typeof payload !== 'object') {
+    return emptySelection();
+  }
+  const deku = payload.deku && typeof payload.deku === 'object' ? payload.deku : {};
+  const bakugo = payload.bakugo && typeof payload.bakugo === 'object' ? payload.bakugo : {};
+
+  return {
+    deku: {
+      viewpoint: cleanTagList(deku.viewpoint),
+      au: cleanTagList(deku.au)
+    },
+    bakugo: {
+      viewpoint: cleanTagList(bakugo.viewpoint),
+      au: cleanTagList(bakugo.au)
+    }
   };
 }
 
 let waitingQueue = [];
 const rooms = new Map();
-const userHashes = new Map(); // socket.id -> { deku: [], bakugo: [] }
+const userSelections = new Map();
 
 function leaveCurrentRoom(socket) {
   const roomId = rooms.get(socket.id);
@@ -129,18 +145,18 @@ function tryMatch(socket) {
     rooms.set(partnerId, roomId);
 
     const phrase = getRandomPhrase();
-    const myHashes = userHashes.get(socket.id) || { deku: [], bakugo: [] };
-    const partnerHashes = userHashes.get(partnerId) || { deku: [], bakugo: [] };
+    const mySelection = userSelections.get(socket.id) || emptySelection();
+    const partnerSelection = userSelections.get(partnerId) || emptySelection();
 
     socket.emit('matched', {
       phrase,
-      myHashes,
-      partnerHashes
+      mySelection,
+      partnerSelection
     });
     partnerSocket.emit('matched', {
       phrase,
-      myHashes: partnerHashes,
-      partnerHashes: myHashes
+      mySelection: partnerSelection,
+      partnerSelection: mySelection
     });
     return;
   }
@@ -152,18 +168,18 @@ function tryMatch(socket) {
 }
 
 io.on('connection', (socket) => {
-  userHashes.set(socket.id, { deku: [], bakugo: [] });
+  userSelections.set(socket.id, emptySelection());
   io.emit('online_count', io.engine.clientsCount);
   socket.emit('select_hash');
 
-  socket.on('start_match', (hashPayload) => {
-    userHashes.set(socket.id, normalizeCharacterHashes(hashPayload));
+  socket.on('start_match', (selection) => {
+    userSelections.set(socket.id, normalizeSelection(selection));
     tryMatch(socket);
   });
 
-  socket.on('next_match', (hashPayload) => {
-    if (hashPayload && typeof hashPayload === 'object') {
-      userHashes.set(socket.id, normalizeCharacterHashes(hashPayload));
+  socket.on('next_match', (selection) => {
+    if (selection && typeof selection === 'object') {
+      userSelections.set(socket.id, normalizeSelection(selection));
     }
     tryMatch(socket);
   });
@@ -193,7 +209,7 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     leaveCurrentRoom(socket);
-    userHashes.delete(socket.id);
+    userSelections.delete(socket.id);
     io.emit('online_count', io.engine.clientsCount);
   });
 });

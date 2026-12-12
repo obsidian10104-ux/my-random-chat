@@ -679,6 +679,18 @@
       };
     }
 
+    function mergeCharSelection(primary, fallback) {
+      const pVp = primary && Array.isArray(primary.viewpoint) ? primary.viewpoint : [];
+      const fVp = fallback && Array.isArray(fallback.viewpoint) ? fallback.viewpoint : [];
+      const pAu = primary && Array.isArray(primary.au) ? primary.au : [];
+      const fAu = fallback && Array.isArray(fallback.au) ? fallback.au : [];
+
+      return {
+        viewpoint: pVp.length > 0 ? pVp : fVp,
+        au: pAu.length > 0 ? pAu : fAu
+      };
+    }
+
     function formatCharSelection(charObj) {
       if (!charObj || typeof charObj !== 'object') return '없음';
       const vp = Array.isArray(charObj.viewpoint) ? charObj.viewpoint : [];
@@ -690,10 +702,16 @@
     }
 
     function appendNoticeCard(mySelection, partnerSelection) {
+      const localSelection = getCurrentSelection();
+      const finalMy = {
+        deku: mergeCharSelection(mySelection && mySelection.deku, localSelection.deku),
+        bakugo: mergeCharSelection(mySelection && mySelection.bakugo, localSelection.bakugo)
+      };
+
       const pDeku = formatCharSelection(partnerSelection && partnerSelection.deku);
       const pBakugo = formatCharSelection(partnerSelection && partnerSelection.bakugo);
-      const mDeku = formatCharSelection(mySelection && mySelection.deku);
-      const mBakugo = formatCharSelection(mySelection && mySelection.bakugo);
+      const mDeku = formatCharSelection(finalMy.deku);
+      const mBakugo = formatCharSelection(finalMy.bakugo);
 
       const card = document.createElement('div');
       card.className = 'notice-card';
