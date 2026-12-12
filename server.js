@@ -76,8 +76,30 @@ function getRandomPhrase() {
   return MATCH_PHRASES[idx];
 }
 
+function cleanTagList(raw) {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(
+    raw
+      .filter((item) => typeof item === 'string')
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .slice(0, 20)
+  )];
+}
+
+function normalizeCharacterHashes(payload) {
+  if (!payload || typeof payload !== 'object') {
+    return { deku: [], bakugo: [] };
+  }
+  return {
+    deku: cleanTagList(payload.deku),
+    bakugo: cleanTagList(payload.bakugo)
+  };
+}
+
 let waitingQueue = [];
 const rooms = new Map();
+const userHashes = new Map(); // socket.id -> { deku: [], bakugo: [] }
 
 function leaveCurrentRoom(socket) {
   const roomId = rooms.get(socket.id);
@@ -107,7 +129,19 @@ function tryMatch(socket) {
     rooms.set(partnerId, roomId);
 
     const phrase = getRandomPhrase();
-    io.to(roomId).emit('matched', { phrase });
+    const myHashes = userHashes.get(socket.id) || { deku: [], bakugo: [] };
+    const partnerHashes = userHashes.get(partnerId) || { deku: [], bakugo: [] };
+
+    socket.emit('matched', {
+      phrase,
+      myHashes,
+      partnerHashes
+    });
+    partnerSocket.emit('matched', {
+      phrase,
+      myHashes: partnerHashes,
+      partnerHashes: myHashes
+    });
     return;
   }
 
@@ -118,11 +152,19 @@ function tryMatch(socket) {
 }
 
 io.on('connection', (socket) => {
+  userHashes.set(socket.id, { deku: [], bakugo: [] });
   io.emit('online_count', io.engine.clientsCount);
+  socket.emit('select_hash');
 
-  tryMatch(socket);
+  socket.on('start_match', (hashPayload) => {
+    userHashes.set(socket.id, normalizeCharacterHashes(hashPayload));
+    tryMatch(socket);
+  });
 
-  socket.on('next_match', () => {
+  socket.on('next_match', (hashPayload) => {
+    if (hashPayload && typeof hashPayload === 'object') {
+      userHashes.set(socket.id, normalizeCharacterHashes(hashPayload));
+    }
     tryMatch(socket);
   });
 
@@ -151,6 +193,7 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     leaveCurrentRoom(socket);
+    userHashes.delete(socket.id);
     io.emit('online_count', io.engine.clientsCount);
   });
 });

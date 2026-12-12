@@ -127,6 +127,126 @@
       display: flex;
     }
 
+    /* 해시 선택 화면 */
+    .hash-screen {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hash-intro-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .hash-intro-sub {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .char-section {
+      margin-bottom: 20px;
+    }
+
+    .char-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .char-name::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--grad);
+    }
+
+    .sub-group-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-left: 6px;
+    }
+
+    .sub-label {
+      width: 34px;
+      flex-shrink: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #27272a;
+      padding-top: 6px;
+    }
+
+    .hash-line {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #27272a;
+    }
+
+    .hash-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #e4e4e7;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .hash-chip:hover {
+      border-color: #FFA648;
+    }
+
+    .hash-chip.selected {
+      background: var(--grad);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 2px 8px rgba(255, 166, 72, 0.22);
+    }
+
+    .slash-sep {
+      color: #a1a1aa;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .start-match-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--grad);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 166, 72, 0.25);
+      flex-shrink: 0;
+    }
+
+    .start-match-btn:active {
+      opacity: 0.92;
+    }
+
     /* 대기 화면 */
     .waiting-box {
       margin: auto;
@@ -168,24 +288,60 @@
     }
 
     /* 채팅 화면 */
-    .chat-info {
-      background: #ffffff;
-      padding: 10px 16px;
-      font-size: 12.5px;
-      color: var(--text-sub);
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      font-weight: 500;
-    }
-
     .messages {
       flex: 1;
-      padding: 16px 14px 8px;
+      padding: 14px 14px 8px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
       background: #ffffff;
+    }
+
+    /* 채팅 최상단 공지글 박스 */
+    .notice-card {
+      background: #fafafa;
+      border: 1px solid #ececef;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .notice-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3f3f46;
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .notice-group {
+      margin-top: 8px;
+    }
+
+    .notice-group:first-of-type {
+      margin-top: 0;
+    }
+
+    .notice-owner {
+      font-weight: 800;
+      font-size: 13px;
+      color: #18181b;
+      margin-bottom: 2px;
+    }
+
+    .notice-line {
+      font-size: 12.5px;
+      color: #3f3f46;
+      padding-left: 4px;
+      word-break: break-word;
     }
 
     .msg {
@@ -264,37 +420,38 @@
 
     /* 하단 입력바 */
     .chat-input-bar {
-      padding: 6px 12px 14px;
+      padding: 6px 10px 14px;
       background: #ffffff;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
-    .next-btn {
-      padding: 10px 13px;
+    .sub-btn {
+      padding: 10px 10px;
       background: #f2f3f5;
       color: #27272a;
       border: none;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s ease;
     }
 
-    .next-btn:hover {
+    .sub-btn:hover {
       background: #e6e8eb;
     }
 
     .input-pill {
       flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       border: 1px solid #e4e4e7;
       border-radius: 999px;
-      padding: 4px 6px 4px 14px;
+      padding: 4px 6px 4px 12px;
       background: #ffffff;
       transition: border-color 0.15s ease;
     }
@@ -305,6 +462,7 @@
 
     .input-pill input {
       flex: 1;
+      min-width: 0;
       border: none;
       background: transparent;
       font-size: 14px;
@@ -314,7 +472,7 @@
     }
 
     .send-btn {
-      padding: 8px 15px;
+      padding: 8px 13px;
       background: var(--grad);
       color: #ffffff;
       border: none;
@@ -340,8 +498,44 @@
       <span class="badge" id="onlineBadge">접속자 1명</span>
     </header>
 
+    <!-- 0. 캐릭터별 시점/AU 해시 선택 화면 -->
+    <div class="screen active" id="hashScreen">
+      <div class="hash-screen">
+        <div>
+          <p class="hash-intro-title">좋아하는 해시를 골라주세요!</p>
+          <p class="hash-intro-sub">중복으로 고를 수 있어요, 해시와 상관없이 랜덤 매칭되며 매칭후 상대방이 고른 해시가 보여요!</p>
+
+          <div class="char-section">
+            <div class="char-name">바쿠고 카츠키</div>
+            <div class="sub-group-row">
+              <div class="sub-label">시점</div>
+              <div class="hash-line" id="bakugoViewpointList"></div>
+            </div>
+            <div class="sub-group-row">
+              <div class="sub-label">AU</div>
+              <div class="hash-line" id="bakugoAuList"></div>
+            </div>
+          </div>
+
+          <div class="char-section">
+            <div class="char-name">미도리야 이즈쿠</div>
+            <div class="sub-group-row">
+              <div class="sub-label">시점</div>
+              <div class="hash-line" id="dekuViewpointList"></div>
+            </div>
+            <div class="sub-group-row">
+              <div class="sub-label">AU</div>
+              <div class="hash-line" id="dekuAuList"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="start-match-btn" id="startMatchBtn">랜덤 매칭 시작</button>
+      </div>
+    </div>
+
     <!-- 1. 대기 화면 -->
-    <div class="screen active" id="waitScreen">
+    <div class="screen" id="waitScreen">
       <div class="waiting-box">
         <div class="spinner-ring">
           <div class="spinner-inner"></div>
@@ -353,14 +547,14 @@
 
     <!-- 2. 채팅 화면 -->
     <div class="screen" id="chatScreen">
-      <div class="chat-info" id="chatInfo">익명의 상대와 연결되었습니다.</div>
       <div class="messages" id="messages"></div>
       <div class="typing-row" id="typingRow">
         <div class="typing-dots"><span></span><span></span><span></span></div>
         <span>상대방이 입력 중...</span>
       </div>
       <div class="chat-input-bar">
-        <button class="next-btn" id="nextBtn">다음 상대</button>
+        <button class="sub-btn" id="rehashBtn">해시</button>
+        <button class="sub-btn" id="nextBtn">다음</button>
         <div class="input-pill">
           <input type="text" id="msgInput" placeholder="메시지 보내기..." maxlength="300" />
           <button class="send-btn" id="sendBtn">전송</button>
@@ -371,16 +565,154 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
+    const HASH_CONFIG = {
+      bakugo: {
+        viewpoint: ['유년기', '오루데라', '유에이', '최종전', '프로 히어로', '기타'],
+        au: [
+          '십걸',
+          '신십걸',
+          '카미십걸',
+          '스팀펑크',
+          '아이돌',
+          '무개성 세계',
+          '2세',
+          '오메가버스',
+          '네임버스',
+          '최종전 이후 데쿠 사망',
+          '뇨타',
+          '도련님',
+          '집사',
+          'K패치',
+          '아포칼립스',
+          '마피아',
+          '빌런',
+          '기타'
+        ]
+      },
+      deku: {
+        viewpoint: ['유년기', '오루데라', '유에이', '최종전', '프로 히어로', '기타'],
+        au: [
+          '십걸',
+          '신십걸',
+          '카미십걸',
+          '스팀펑크',
+          '아이돌',
+          '무개성 세계',
+          '2세',
+          '오메가버스',
+          '네임버스',
+          '최종전 이후 개성유지 히어로',
+          '뇨타',
+          '메이드',
+          '도련님',
+          'K패치',
+          '아포칼립스',
+          '마피아',
+          '빌런',
+          '기타'
+        ]
+      }
+    };
+
     const socket = io();
     let isEnded = false;
     let typingTimeout = null;
     let audioCtx = null;
+
+    const selected = {
+      deku: { viewpoint: new Set(), au: new Set() },
+      bakugo: { viewpoint: new Set(), au: new Set() }
+    };
 
     const $ = (id) => document.getElementById(id);
     const showScreen = (id) => {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $(id).classList.add('active');
     };
+
+    function renderSlashChips(containerId, items, selectedSet) {
+      const container = $(containerId);
+      container.innerHTML = '';
+
+      items.forEach((tag, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hash-chip' + (selectedSet.has(tag) ? ' selected' : '');
+        btn.textContent = tag;
+        btn.onclick = () => {
+          if (selectedSet.has(tag)) {
+            selectedSet.delete(tag);
+            btn.classList.remove('selected');
+          } else {
+            selectedSet.add(tag);
+            btn.classList.add('selected');
+          }
+        };
+        container.appendChild(btn);
+
+        if (idx < items.length - 1) {
+          const sep = document.createElement('span');
+          sep.className = 'slash-sep';
+          sep.textContent = '/';
+          container.appendChild(sep);
+        }
+      });
+    }
+
+    function renderAllHashes() {
+      renderSlashChips('bakugoViewpointList', HASH_CONFIG.bakugo.viewpoint, selected.bakugo.viewpoint);
+      renderSlashChips('bakugoAuList', HASH_CONFIG.bakugo.au, selected.bakugo.au);
+      renderSlashChips('dekuViewpointList', HASH_CONFIG.deku.viewpoint, selected.deku.viewpoint);
+      renderSlashChips('dekuAuList', HASH_CONFIG.deku.au, selected.deku.au);
+    }
+
+    function getCurrentSelection() {
+      return {
+        deku: {
+          viewpoint: Array.from(selected.deku.viewpoint),
+          au: Array.from(selected.deku.au)
+        },
+        bakugo: {
+          viewpoint: Array.from(selected.bakugo.viewpoint),
+          au: Array.from(selected.bakugo.au)
+        }
+      };
+    }
+
+    function formatCharSelection(charObj) {
+      if (!charObj || typeof charObj !== 'object') return '없음';
+      const vp = Array.isArray(charObj.viewpoint) ? charObj.viewpoint : [];
+      const au = Array.isArray(charObj.au) ? charObj.au : [];
+      const parts = [];
+      if (vp.length > 0) parts.push(`시점: ${vp.join(', ')}`);
+      if (au.length > 0) parts.push(`AU: ${au.join(', ')}`);
+      return parts.length > 0 ? parts.join(' / ') : '없음';
+    }
+
+    function appendNoticeCard(mySelection, partnerSelection) {
+      const pDeku = formatCharSelection(partnerSelection && partnerSelection.deku);
+      const pBakugo = formatCharSelection(partnerSelection && partnerSelection.bakugo);
+      const mDeku = formatCharSelection(mySelection && mySelection.deku);
+      const mBakugo = formatCharSelection(mySelection && mySelection.bakugo);
+
+      const card = document.createElement('div');
+      card.className = 'notice-card';
+      card.innerHTML = `
+        <div class="notice-badge">공지</div>
+        <div class="notice-group">
+          <div class="notice-owner">상대</div>
+          <div class="notice-line">미도리야 이즈쿠 (${pDeku})</div>
+          <div class="notice-line">바쿠고 카츠키 (${pBakugo})</div>
+        </div>
+        <div class="notice-group">
+          <div class="notice-owner">나</div>
+          <div class="notice-line">미도리야 이즈쿠 (${mDeku})</div>
+          <div class="notice-line">바쿠고 카츠키 (${mBakugo})</div>
+        </div>
+      `;
+      $('messages').appendChild(card);
+      $('messages').scrollTop = $('messages').scrollHeight;
+    }
 
     function playEnterSound() {
       try {
@@ -422,8 +754,29 @@
       $('messages').scrollTop = $('messages').scrollHeight;
     }
 
+    renderAllHashes();
+
+    $('startMatchBtn').onclick = () => {
+      playEnterSound();
+      setTypingIndicator(false);
+      showScreen('waitScreen');
+      socket.emit('start_match', getCurrentSelection());
+    };
+
+    $('rehashBtn').onclick = () => {
+      setTypingIndicator(false);
+      socket.emit('leave_chat');
+      renderAllHashes();
+      showScreen('hashScreen');
+    };
+
     socket.on('online_count', (count) => {
       $('onlineBadge').textContent = `접속자 ${count}명`;
+    });
+
+    socket.on('select_hash', () => {
+      setTypingIndicator(false);
+      showScreen('hashScreen');
     });
 
     socket.on('waiting', () => {
@@ -431,19 +784,18 @@
       showScreen('waitScreen');
     });
 
-    socket.on('matched', ({ phrase } = {}) => {
+    socket.on('matched', ({ phrase, mySelection, partnerSelection } = {}) => {
       isEnded = false;
       setTypingIndicator(false);
       $('messages').innerHTML = '';
-      $('nextBtn').textContent = '다음 상대';
-      $('chatInfo').textContent = '익명의 상대와 연결되었습니다.';
+      $('nextBtn').textContent = '다음';
 
       if (phrase) {
         $('headerTitle').textContent = phrase;
         document.title = phrase;
       }
 
-      addMsg('새로운 상대와 DM이 시작되었어요!', 'sys');
+      appendNoticeCard(mySelection, partnerSelection);
       showScreen('chatScreen');
       playEnterSound();
       $('msgInput').focus();
@@ -487,14 +839,14 @@
       if (isEnded) return;
       isEnded = true;
       setTypingIndicator(false);
-      addMsg('상대방이 대화를 나갔습니다. [다음 상대]를 눌러보세요.', 'sys');
+      addMsg('상대방이 대화를 나갔습니다. [다음]을 눌러보세요.', 'sys');
       $('nextBtn').textContent = '새로 찾기';
     });
 
     $('nextBtn').onclick = () => {
       setTypingIndicator(false);
       showScreen('waitScreen');
-      socket.emit('next_match');
+      socket.emit('next_match', getCurrentSelection());
     };
   </script>
 </body>
