@@ -3,90 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>랜덤 트친 채팅</title>
+  <title>랜덤 채팅</title>
   <style>
+    :root {
+      --grad: linear-gradient(90deg, #FF9436 0%, #247B8A 100%);
+      --accent: #247B8A;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; }
     body { background: #f2f4f7; display: flex; justify-content: center; height: 100dvh; }
-    .app { width: 100%; max-width: 480px; background: #fff; display: flex; flex-direction: column; height: 100dvh; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
-    header { padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { font-size: 18px; font-weight: 700; color: #111; }
-    .badge { font-size: 12px; background: #eef6ff; color: #1d9bf0; padding: 4px 10px; border-radius: 99px; font-weight: 600; }
-    
-    .screen { flex: 1; display: none; flex-direction: column; padding: 24px 20px; overflow-y: auto; }
+    .app { width: 100%; max-width: 480px; background: #fff; display: flex; flex-direction: column; height: 100dvh; box-shadow: 0 0 20px rgba(0,0,0,0.06); }
+
+    header {
+      padding: 16px 20px;
+      background: var(--grad);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    .badge {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .screen { flex: 1; display: none; flex-direction: column; overflow: hidden; }
     .screen.active { display: flex; }
 
-    label { font-size: 13px; font-weight: 600; color: #555; margin-bottom: 8px; display: block; }
-    input[type="text"] { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 12px; font-size: 15px; outline: none; margin-bottom: 16px; }
-    input[type="text"]:focus { border-color: #1d9bf0; }
-
-    .tag-input-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .tag-input-row input { margin-bottom: 0; flex: 1; }
-    .tag-add-btn { padding: 0 16px; background: #111; color: #fff; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; min-height: 32px; }
-    .tag { background: #eef6ff; color: #1d9bf0; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-    .tag button { background: none; border: none; color: #1d9bf0; font-weight: bold; cursor: pointer; font-size: 14px; }
-
-    .primary-btn { width: 100%; padding: 15px; background: #1d9bf0; color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: auto; }
-    .primary-btn:active { opacity: 0.9; }
-
     /* 대기 화면 */
-    .waiting-box { margin: auto; text-align: center; }
-    .spinner { width: 40px; height: 40px; border: 4px solid #eee; border-top-color: #1d9bf0; border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 16px; }
+    .waiting-box { margin: auto; text-align: center; padding: 24px; }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #eceff1;
+      border-top-color: #FF9436;
+      border-right-color: #247B8A;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 16px;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* 채팅 화면 */
-    #chatScreen { padding: 0; }
-    .chat-info { background: #f8fafc; padding: 10px 16px; font-size: 13px; color: #444; border-bottom: 1px solid #eee; text-align: center; }
-    .messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg { max-width: 75%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.4; word-break: break-word; }
-    .msg.me { align-self: flex-end; background: #1d9bf0; color: #fff; border-bottom-right-radius: 4px; }
-    .msg.partner { align-self: flex-start; background: #f1f3f5; color: #111; border-bottom-left-radius: 4px; }
-    .sys-msg { align-self: center; font-size: 12px; color: #888; background: #f8f9fa; padding: 5px 12px; border-radius: 99px; margin: 4px 0; }
+    .chat-info {
+      background: #fafafa;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #444;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+    }
+    .messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .msg.me {
+      align-self: flex-end;
+      background: var(--grad);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.partner {
+      align-self: flex-start;
+      background: #f1f3f5;
+      color: #111;
+      border-bottom-left-radius: 4px;
+    }
+    .sys-msg {
+      align-self: center;
+      font-size: 12px;
+      color: #777;
+      background: #f5f7f8;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin: 4px 0;
+    }
 
-    .chat-input-bar { padding: 10px 12px; border-top: 1px solid #eee; display: flex; gap: 8px; align-items: center; background: #fff; }
-    .exit-btn { padding: 10px 12px; background: #f1f3f5; color: #555; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .chat-input-bar input { margin-bottom: 0; border-radius: 99px; padding: 10px 16px; }
-    .send-btn { padding: 10px 16px; background: #1d9bf0; color: #fff; border: none; border-radius: 99px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .chat-input-bar {
+      padding: 10px 12px;
+      border-top: 1px solid #eee;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+    }
+    .next-btn {
+      padding: 10px 12px;
+      background: #f1f3f5;
+      color: #333;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .next-btn:hover { background: #e5e8eb; }
+
+    .chat-input-bar input {
+      flex: 1;
+      border: 1px solid #ddd;
+      border-radius: 99px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    .chat-input-bar input:focus { border-color: var(--accent); }
+
+    .send-btn {
+      padding: 10px 16px;
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .send-btn:active { opacity: 0.9; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>랜덤 트친 채팅</h1>
+      <h1>랜덤 채팅</h1>
       <span class="badge" id="onlineBadge">접속자 1명</span>
     </header>
 
-    <!-- 1. 시작 화면 -->
-    <div class="screen active" id="setupScreen">
-      <label>닉네임 (최대 12자)</label>
-      <input type="text" id="nicknameInput" placeholder="예: 익명의 덕후" maxlength="12" />
-
-      <label>관심사 태그 (최대 3개, 비워두면 전체 랜덤)</label>
-      <div class="tag-input-row">
-        <input type="text" id="tagInput" placeholder="예: 히로아카, 앙스타, 코스프레" maxlength="15" />
-        <button class="tag-add-btn" id="addTagBtn">추가</button>
-      </div>
-      <div class="tag-list" id="tagList"></div>
-
-      <button class="primary-btn" id="startBtn">매칭 시작하기</button>
-    </div>
-
-    <!-- 2. 대기 화면 -->
-    <div class="screen" id="waitScreen">
+    <!-- 1. 대기 화면 -->
+    <div class="screen active" id="waitScreen">
       <div class="waiting-box">
         <div class="spinner"></div>
-        <p style="font-weight:700; font-size:16px; margin-bottom:6px;">상대를 찾고 있어요...</p>
-        <p style="font-size:13px; color:#777;" id="waitTagText"></p>
+        <p style="font-weight:700; font-size:16px; margin-bottom:6px; color:#111;">상대를 찾는 중이에요...</p>
+        <p style="font-size:13px; color:#777;">접속한 사람과 바로 연결됩니다.</p>
       </div>
-      <button class="primary-btn" style="background:#eee; color:#333;" id="cancelWaitBtn">취소</button>
     </div>
 
-    <!-- 3. 채팅 화면 -->
+    <!-- 2. 채팅 화면 -->
     <div class="screen" id="chatScreen">
-      <div class="chat-info" id="chatInfo">상대와 연결되었습니다.</div>
+      <div class="chat-info" id="chatInfo">익명의 상대와 연결되었습니다.</div>
       <div class="messages" id="messages"></div>
       <div class="chat-input-bar">
-        <button class="exit-btn" id="leaveBtn">나가기</button>
+        <button class="next-btn" id="nextBtn">다음 상대</button>
         <input type="text" id="msgInput" placeholder="메시지 입력..." maxlength="300" />
         <button class="send-btn" id="sendBtn">전송</button>
       </div>
@@ -96,41 +173,12 @@
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
-    let tags = [];
     let isEnded = false;
 
     const $ = (id) => document.getElementById(id);
     const showScreen = (id) => {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $(id).classList.add('active');
-    };
-
-    function renderTags() {
-      $('tagList').innerHTML = tags.map((t, i) =>
-        `<span class="tag">#${t} <button onclick="removeTag(${i})">×</button></span>`
-      ).join('');
-    }
-    window.removeTag = (i) => { tags.splice(i, 1); renderTags(); };
-
-    $('addTagBtn').onclick = () => {
-      const val = $('tagInput').value.trim().replace(/^#/, '');
-      if (!val || tags.length >= 3 || tags.includes(val)) return;
-      tags.push(val);
-      $('tagInput').value = '';
-      renderTags();
-    };
-    $('tagInput').onkeypress = (e) => { if (e.key === 'Enter') $('addTagBtn').click(); };
-
-    $('startBtn').onclick = () => {
-      const nickname = $('nicknameInput').value.trim() || '익명';
-      $('waitTagText').textContent = tags.length ? `관심사: ${tags.map(t => '#'+t).join(' ')}` : '전체 랜덤 매칭 중';
-      showScreen('waitScreen');
-      socket.emit('join_queue', { nickname, tags });
-    };
-
-    $('cancelWaitBtn').onclick = () => {
-      socket.emit('leave_chat');
-      showScreen('setupScreen');
     };
 
     function addMsg(text, type) {
@@ -145,18 +193,18 @@
       $('onlineBadge').textContent = `접속자 ${count}명`;
     });
 
-    socket.on('matched', ({ partnerNick, partnerTags, commonTags }) => {
+    socket.on('waiting', () => {
+      showScreen('waitScreen');
+    });
+
+    socket.on('matched', () => {
       isEnded = false;
       $('messages').innerHTML = '';
-      $('leaveBtn').textContent = '나가기';
-      const tagStr = partnerTags.length ? ` (${partnerTags.map(t => '#'+t).join(' ')})` : '';
-      $('chatInfo').textContent = `상대: ${partnerNick}${tagStr}`;
-      if (commonTags.length) {
-        addMsg(`공통 관심사 ${commonTags.map(t => '#'+t).join(', ')}로 매칭되었어요!`, 'sys');
-      } else {
-        addMsg('대화가 시작되었습니다. 예의를 지켜주세요!', 'sys');
-      }
+      $('nextBtn').textContent = '다음 상대';
+      $('chatInfo').textContent = '익명의 상대와 연결되었습니다.';
+      addMsg('새로운 상대와 매칭되었어요!', 'sys');
       showScreen('chatScreen');
+      $('msgInput').focus();
     });
 
     $('sendBtn').onclick = () => {
@@ -167,20 +215,23 @@
       socket.emit('send_message', text);
       $('msgInput').value = '';
     };
-    $('msgInput').onkeypress = (e) => { if (e.key === 'Enter') $('sendBtn').click(); };
+
+    $('msgInput').onkeypress = (e) => {
+      if (e.key === 'Enter') $('sendBtn').click();
+    };
 
     socket.on('receive_message', (text) => addMsg(text, 'partner'));
 
     socket.on('partner_left', () => {
       if (isEnded) return;
       isEnded = true;
-      addMsg('상대방이 대화를 나갔습니다.', 'sys');
-      $('leaveBtn').textContent = '처음으로';
+      addMsg('상대방이 대화를 나갔습니다. [다음 상대]를 눌러보세요.', 'sys');
+      $('nextBtn').textContent = '새로 찾기';
     });
 
-    $('leaveBtn').onclick = () => {
-      if (!isEnded) socket.emit('leave_chat');
-      showScreen('setupScreen');
+    $('nextBtn').onclick = () => {
+      showScreen('waitScreen');
+      socket.emit('next_match');
     };
   </script>
 </body>
